@@ -1702,3 +1702,23 @@ if(isDemo()) pill('ok','교사 시범 · 저장 안 함');
 </script>
 </body>
 </html>
+<script>
+(function () {
+  function fillNum36() {
+    var sel = document.getElementById('num');
+    if (!sel) return;
+    for (var i = 1; i <= 36; i++) {
+      var val = String(i);
+      if (!sel.querySelector('option[value="' + val + '"]')) {
+        var opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = val;
+        sel.appendChild(opt);
+      }
+    }
+  }
+  fillNum36();
+  window.addEventListener('DOMContentLoaded', fillNum36);
+  window.addEventListener('load', fillNum36);
+})();
+</script>
