@@ -1694,5 +1694,18 @@ if(isDemo()) pill('ok','교사 시범 · 저장 안 함');
   if(g) document.getElementById('mnote').innerHTML='모둠에서 <b>한 명(기록 담당)만 입력</b>하면 같은 모둠 친구들 화면에도 자동으로 들어가요.';
 })();
 </script>
+(function () {
+  const numSel = document.getElementById('num');
+  if (!numSel) return;
+  if (numSel.options.length <= 1) {
+    for (let i = 1; i <= 36; i++) {
+      const opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = String(i);
+      numSel.appendChild(opt);
+    }
+  }
+})();
+  
 </body>
 </html>
